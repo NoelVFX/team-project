@@ -47,7 +47,8 @@ public final class TargetMessageFormatter {
         final String remaining = formatNumber(remainingWeight) + "%";
         if (requiredAverage > MAX_PERCENTAGE) {
             return targetGrade + " is out of reach: you would need " + needed
-                    + " on the remaining " + remaining + ".";
+                    + " on the remaining " + remaining + ". In theory, you cannot reach "
+                    + targetGrade + ", even with 100% on everything left.";
         }
         return "You need an average of " + needed + " on the remaining " + remaining
                 + " to reach " + targetGrade + ".";

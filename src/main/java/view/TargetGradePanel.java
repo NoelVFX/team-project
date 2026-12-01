@@ -23,6 +23,8 @@ import java.awt.FlowLayout;
 public class TargetGradePanel extends JPanel implements CourseProgressViewModelListener {
 
     private static final int ROW_GAP = 5;
+    /** Long messages wrap at this width (in pixels) instead of widening the page. */
+    private static final int MESSAGE_WIDTH = 360;
 
     private final CourseProgressViewModel courseProgressViewModel;
     private SetTargetGradeController setTargetGradeController;
@@ -78,7 +80,12 @@ public class TargetGradePanel extends JPanel implements CourseProgressViewModelL
         if (!state.getTargetGrade().isEmpty()) {
             gradeSelector.setSelectedItem(state.getTargetGrade());
         }
-        targetMessage.setText(state.getTargetMessage().isEmpty() ? " " : state.getTargetMessage());
+        if (state.getTargetMessage().isEmpty()) {
+            targetMessage.setText(" ");
+        }
+        else {
+            targetMessage.setText(wrap(state.getTargetMessage()));
+        }
     }
 
     /**
@@ -98,5 +105,13 @@ public class TargetGradePanel extends JPanel implements CourseProgressViewModelL
         if (state.getTargetGradeError() != null) {
             JOptionPane.showMessageDialog(this, state.getTargetGradeError());
         }
+    }
+
+    /**
+     * Lets a long message wrap onto several lines, using the HTML support of JLabel.
+     */
+    private static String wrap(String message) {
+        final String escaped = message.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+        return "<html><body style='width: " + MESSAGE_WIDTH + "px'>" + escaped + "</body></html>";
     }
 }
