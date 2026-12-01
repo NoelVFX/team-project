@@ -18,7 +18,8 @@ class TargetMessageFormatterTest {
 
     @Test
     void targetOutOfReach() {
-        assertEquals("A+ is out of reach: you would need 140% on the remaining 50%.",
+        assertEquals("A+ is out of reach: you would need 140% on the remaining 50%. "
+                + "In theory, you cannot reach A+, even with 100% on everything left.",
                 TargetMessageFormatter.format("A+", false, false, 40, "F", 140, 50));
     }
 
